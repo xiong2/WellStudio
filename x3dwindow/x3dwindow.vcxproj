@@ -148,6 +148,7 @@
     <ClInclude Include="x3dbuilder.h" />
     <ClInclude Include="x3dbuilderfactory.h" />
     <ClInclude Include="x3dcolorbar.h" />
+    <ClInclude Include="x3dcombinedlinebuilder.h" />
     <ClInclude Include="x3dcompass.h" />
     <ClInclude Include="x3dcursor.h" />
     <ClInclude Include="x3dcurvelogbuilder.h" />
@@ -294,6 +295,7 @@
     <ClCompile Include="x3dautocubeaxes.cpp" />
     <ClCompile Include="x3dbuilder.cpp" />
     <ClCompile Include="x3dcolorbar.cpp" />
+    <ClCompile Include="x3dcombinedlinebuilder.cpp" />
     <ClCompile Include="x3dcompass.cpp" />
     <ClCompile Include="x3dcursor.cpp" />
     <ClCompile Include="x3dcurvelogbuilder.cpp" />

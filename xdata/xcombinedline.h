@@ -22,9 +22,15 @@ public:
 
 	virtual bool SerializeData(CXArchive& ar) override;
 
+	virtual QString GetTypeString() override;
+
 	virtual QStringList GetDescription() override;
 
+	virtual bool GetDimension(double& dXMin, double& dXMax, double& dYMin, double& dYMax, double& dZMin, double& dZMax) override;
+
 	int GetTraceNumber();
+
+	int GetTurnPointIDX(int);
 
 	QPolygonF GetTurnPoints();
 
@@ -37,6 +43,16 @@ public:
 	static bool IsLineIntersectSurvey(CX2DSeismicLine* pLine, CX3DSurvey* pSurvey, QVector<QPointF>* pVecIntersects = nullptr);
 
 	int GetSampleNumber() { return m_nSample; }
+
+	void GetSampleRange(double& dStartZ, double& dStopZ, double& dStep)
+	{
+		dStartZ = m_dZStart;
+		dStopZ = m_dZStart + (m_nSample - 1) * m_dZStep;
+		dStep = m_dZStep;
+	}
+
+protected:
+	virtual void _SetSelfDimension() override;
 
 private:
 	static bool isTwoSurveyIntersect(CX3DSurvey*, CX3DSurvey*);

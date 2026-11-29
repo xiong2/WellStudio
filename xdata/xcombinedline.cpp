@@ -66,11 +66,14 @@ bool CXCombinedLine::SerializeData(CXArchive& ar)
 	return true;
 }
 
+QString CXCombinedLine::GetTypeString()
+{
+	return u8"联合测线";
+}
+
 QStringList CXCombinedLine::GetDescription()
 {
 	QStringList sList;
-	sList << u8"起始时间" << QString::number(m_dZStart, 'f', 0);
-	sList << u8"终止时间" << QString::number(m_dZStart + (m_nSample - 1) * m_dZStep, 'f', 0);
 	sList << u8"采样间隔" << QString::number(m_dZStep, 'f', 0);
 	sList << u8"样点数目" << QString::number(m_nSample);
 	sList << u8"剖面数目" << QString::number(m_vecSection.size());
@@ -93,6 +96,23 @@ int CXCombinedLine::GetTraceNumber()
 	return nTrace;
 }
 
+int CXCombinedLine::GetTurnPointIDX(int iID)
+{
+	if (iID < 0 || iID > m_vecSection.size())
+		return -1;
+
+	int iIDX = 0;
+	for (int i = 0; i < m_vecSection.size(); i++)
+	{
+		if (i < iID)
+			iIDX += m_vecSection[i].m_vecInd.size();
+	}
+	if (iIDX > 0)
+		iIDX--;
+
+	return iIDX;
+}
+
 QPolygonF CXCombinedLine::GetTurnPoints()
 {
 	QPolygonF polyline;
@@ -104,6 +124,37 @@ QPolygonF CXCombinedLine::GetTurnPoints()
 	}
 
 	return polyline;
+}
+
+void CXCombinedLine::_SetSelfDimension()
+{
+	double fMinX = 9999999, fMaxX = -9999999, fMinY = 9999999, fMaxY = -9999999;
+
+	for (const CXOneSection& section: m_vecSection)
+	{
+		QRectF rect = section.m_coords.boundingRect();
+		fMinX = qMin(rect.left(), fMinX);
+		fMaxX = qMax(rect.right(), fMaxX);
+		fMinY = qMin(rect.top(), fMinY);
+		fMaxY = qMax(rect.bottom(), fMaxY);
+	}
+
+	_SetDimension(fMinX, fMaxX, fMinY, fMaxY, m_dZStart, m_dZStart + m_dZStep * m_nSample);
+}
+
+bool CXCombinedLine::GetDimension(double& dXMin, double& dXMax, double& dYMin, double& dYMax, double& dZMin, double& dZMax)
+{
+	if (!m_bDimensionCalculated)
+		_SetSelfDimension();
+
+	dXMin = m_dXMin;
+	dXMax = m_dXMax;
+	dYMin = m_dYMin;
+	dYMax = m_dYMax;
+	dZMin = m_dZMin;
+	dZMax = m_dZMax;
+
+	return true;
 }
 
 void CXCombinedLine::_WriteData()
@@ -374,12 +425,7 @@ CXCombinedLine* CXCombinedLine::CreateOneInstance(QVector<CXObject *> vecObj, QP
 		}
 	}
 
-	// To finish it.
-	if (pLastSurvey)
-	{
-		//	End in 3D
-	}
-	else
+	if(pLastLine)
 	{
 		//	End on 2D.
 		int iIDX1 = pLastLine->PointOnLine(prePoint);
@@ -422,7 +468,7 @@ QPolygon CXCombinedLine::createOneSegment(CX3DSurvey* pSurvey, QPointF p1, QPoin
 	QPolygon poly;
 	if (qAbs(i2 - i1) >= qAbs(j2 - j1))
 	{
-		float fDelta = 1. * (j2 - j1) / (i2 - i1);
+		float fDelta = 1. * (j2 - j1) / qAbs(i2 - i1);
 		float fSum = fDelta;
 		int iInc = i2 > i1 ? 1 : -1;
 		for(m = i1; m != i2; m += iInc)
@@ -435,7 +481,7 @@ QPolygon CXCombinedLine::createOneSegment(CX3DSurvey* pSurvey, QPointF p1, QPoin
 	}
 	else
 	{
-		float fDelta = 1. * (i2 - i1) / (j2 - j1);
+		float fDelta = 1. * (i2 - i1) / qAbs(j2 - j1);
 		float fSum = fDelta;
 		int iInc = j2 > j1 ? 1 : -1;
 		for (n = j1; n != j2; n += iInc)
@@ -468,6 +514,7 @@ float* CXCombinedLine::populateOneSection(CXOneSection& section, int iIDX1, int 
 		int nSample = pDV->GetSamplingQty();
 		CXRegularDataReader<float> *pReader = new CXRegularDataReader<float>(pDV->GetTraceFileName(), 
 			utm.GetNI(), utm.GetNJ(), nSample);
+		pReader->Open();
 
 		float *pData = new float[nTrace * nSample];
 		float *pPointer = pData;
