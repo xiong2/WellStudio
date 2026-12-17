@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>604</width>
+    <width>709</width>
     <height>521</height>
    </rect>
   </property>
@@ -14,49 +14,6 @@
    <string>井位论证</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="1">
-    <widget class="QComboBox" name="comboBoxWell">
-     <property name="minimumSize">
-      <size>
-       <width>200</width>
-       <height>0</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>200</width>
-       <height>16777215</height>
-      </size>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="2">
-    <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="standardButtons">
-      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
-     </property>
-    </widget>
-   </item>
-   <item row="0" column="0">
-    <widget class="QLabel" name="label">
-     <property name="text">
-      <string>目标井</string>
-     </property>
-    </widget>
-   </item>
-   <item row="0" column="2">
-    <spacer name="horizontalSpacer">
-     <property name="orientation">
-      <enum>Qt::Horizontal</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>338</width>
-       <height>20</height>
-      </size>
-     </property>
-    </spacer>
-   </item>
    <item row="1" column="0" colspan="3">
     <widget class="QTabWidget" name="tabWidget">
      <property name="currentIndex">
@@ -786,632 +743,569 @@
       <attribute name="title">
        <string>成藏条件参数</string>
       </attribute>
-      <widget class="QGroupBox" name="groupBox_4">
-       <property name="geometry">
-        <rect>
-         <x>10</x>
-         <y>10</y>
-         <width>641</width>
-         <height>157</height>
-        </rect>
-       </property>
-       <property name="title">
-        <string>烃源岩参数</string>
-       </property>
-       <layout class="QGridLayout" name="gridLayout_6">
-        <item row="3" column="1">
-         <widget class="QComboBox" name="comboBoxOrg">
-          <item>
-           <property name="text">
-            <string>腐泥型</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>腐泥-腐殖型</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>腐殖-腐泥型</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>腐殖型</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="label_35">
-          <property name="text">
-           <string>厚度（米）</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="7">
-         <widget class="QLineEdit" name="lineEditAreaR">
-          <property name="text">
-           <string>100</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="6">
-         <widget class="QLabel" name="label_43">
-          <property name="text">
-           <string>生排烃期次</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="1">
-         <widget class="QComboBox" name="comboBoxGK">
-          <property name="currentIndex">
-           <number>1</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>低</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>中等</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>高</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>很高</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QLabel" name="label_40">
-          <property name="text">
-           <string>有机质类型</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="4">
-         <widget class="QComboBox" name="comboBoxLithR">
-          <item>
-           <property name="text">
-            <string>泥岩</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>碳酸盐岩</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>页岩</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>煤岩</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QLineEdit" name="lineEditHeightR">
-          <property name="text">
-           <string>100</string>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="0">
-         <widget class="QLabel" name="label_44">
-          <property name="text">
-           <string>可靠性</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="6">
-         <widget class="QLabel" name="label_39">
-          <property name="text">
-           <string>成熟度</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="7">
-         <widget class="QLineEdit" name="lineEditS1S2">
-          <property name="text">
-           <string>10.0</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="3">
-         <widget class="QLabel" name="label_33">
-          <property name="text">
-           <string>岩性</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1" colspan="2">
-         <widget class="QLineEdit" name="lineEditHorizonR"/>
-        </item>
-        <item row="5" column="1">
-         <widget class="QComboBox" name="comboBoxReliable">
-          <property name="currentIndex">
-           <number>3</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>不可靠</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>低可靠</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>较可靠</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>可靠</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>高可靠</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="3" column="4" colspan="2">
-         <widget class="QLineEdit" name="lineEditHeightR_3">
-          <property name="text">
-           <string>0.7</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="7">
-         <widget class="QComboBox" name="comboBoxMature">
-          <property name="currentIndex">
-           <number>2</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>未成熟</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>低成熟</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>成熟</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>高成熟</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>过成熟</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="2" column="3">
-         <widget class="QLabel" name="label_36">
-          <property name="text">
-           <string>TOC含量（%）</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="0">
-         <widget class="QLabel" name="label_41">
-          <property name="text">
-           <string>生烃强度</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="0">
-         <widget class="QLabel" name="label_32">
-          <property name="text">
-           <string>层位</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="6">
-         <widget class="QLabel" name="label_37">
-          <property name="text">
-           <string>S+S2 (mg/g)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="3">
-         <widget class="QLabel" name="label_38">
-          <property name="text">
-           <string>Ro (%)</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="3">
-         <widget class="QLabel" name="label_42">
-          <property name="text">
-           <string>排烃强度</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="4">
-         <widget class="QComboBox" name="comboBoxOK">
-          <property name="currentIndex">
-           <number>1</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>低</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>中等</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>高</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>很高</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="4" column="7">
-         <widget class="QComboBox" name="comboBoxKStage">
-          <property name="currentIndex">
-           <number>0</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>一期</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>两期</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>多期</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="0" column="6">
-         <widget class="QLabel" name="label_34">
-          <property name="text">
-           <string>面积（平方公里）</string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="4">
-         <widget class="QLineEdit" name="lineEditHeightR_2">
-          <property name="text">
-           <string>2.0</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-      <widget class="QGroupBox" name="groupBox_5">
-       <property name="geometry">
-        <rect>
-         <x>20</x>
-         <y>170</y>
-         <width>551</width>
-         <height>53</height>
-        </rect>
-       </property>
-       <property name="title">
-        <string>油气运移参数</string>
-       </property>
-       <layout class="QGridLayout" name="gridLayout_7">
-        <item row="0" column="0">
-         <widget class="QLabel" name="label_45">
-          <property name="text">
-           <string>运移通道</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <widget class="QComboBox" name="comboBoxChannel">
-          <property name="currentIndex">
-           <number>0</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>复合疏导</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>断层</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>砂体</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>不整合</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>裂缝</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item row="0" column="2">
-         <widget class="QLabel" name="label_46">
-          <property name="text">
-           <string>运移距离（公里）</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="3">
-         <widget class="QLineEdit" name="lineEditAreaR_2">
-          <property name="text">
-           <string>100.0</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="4">
-         <widget class="QLabel" name="label_47">
-          <property name="text">
-           <string>油气充注期次</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="5">
-         <widget class="QComboBox" name="comboBoxTStage">
-          <property name="currentIndex">
-           <number>0</number>
-          </property>
-          <item>
-           <property name="text">
-            <string>一次</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>两次</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>多次</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-      <widget class="QGroupBox" name="groupBox_6">
-       <property name="geometry">
-        <rect>
-         <x>20</x>
-         <y>240</y>
-         <width>541</width>
-         <height>121</height>
-        </rect>
-       </property>
-       <property name="title">
-        <string>保存条件参数</string>
-       </property>
-       <widget class="QLabel" name="label_48">
-        <property name="geometry">
-         <rect>
-          <x>19</x>
-          <y>20</y>
-          <width>55</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>地层压力系数</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="lineEditPressure">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>20</y>
-          <width>126</width>
-          <height>20</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="lineEditStore">
-        <property name="geometry">
-         <rect>
-          <x>270</x>
-          <y>20</y>
-          <width>126</width>
-          <height>20</height>
-         </rect>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_49">
-        <property name="geometry">
-         <rect>
-          <x>209</x>
-          <y>20</y>
-          <width>55</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>后期保存情况</string>
-        </property>
-       </widget>
-       <widget class="QLabel" name="label_50">
-        <property name="geometry">
-         <rect>
-          <x>410</x>
-          <y>20</y>
-          <width>44</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>地表油气显示</string>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="comboBoxGround">
-        <property name="geometry">
-         <rect>
-          <x>460</x>
-          <y>20</y>
-          <width>70</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="currentIndex">
-         <number>0</number>
-        </property>
-        <item>
-         <property name="text">
-          <string>无</string>
+      <layout class="QGridLayout" name="gridLayout_9">
+       <item row="0" column="0">
+        <widget class="QGroupBox" name="groupBox_4">
+         <property name="title">
+          <string>烃源岩参数</string>
          </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>油苗</string>
+         <layout class="QGridLayout" name="gridLayout_6">
+          <item row="3" column="1">
+           <widget class="QComboBox" name="comboBoxOrg">
+            <item>
+             <property name="text">
+              <string>腐泥型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>腐泥-腐殖型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>腐殖-腐泥型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>腐殖型</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="label_35">
+            <property name="text">
+             <string>厚度（米）</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="7">
+           <widget class="QLineEdit" name="lineEditAreaR">
+            <property name="text">
+             <string>100</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="6">
+           <widget class="QLabel" name="label_43">
+            <property name="text">
+             <string>生排烃期次</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QComboBox" name="comboBoxGK">
+            <property name="currentIndex">
+             <number>1</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>低</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>中等</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>高</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>很高</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="label_40">
+            <property name="text">
+             <string>有机质类型</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="4">
+           <widget class="QComboBox" name="comboBoxLithR">
+            <item>
+             <property name="text">
+              <string>泥岩</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>碳酸盐岩</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>页岩</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>煤岩</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="lineEditHeightR">
+            <property name="text">
+             <string>100</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="label_44">
+            <property name="text">
+             <string>可靠性</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="6">
+           <widget class="QLabel" name="label_39">
+            <property name="text">
+             <string>成熟度</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="7">
+           <widget class="QLineEdit" name="lineEditS1S2">
+            <property name="text">
+             <string>10.0</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLabel" name="label_33">
+            <property name="text">
+             <string>岩性</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1" colspan="2">
+           <widget class="QLineEdit" name="lineEditHorizonR"/>
+          </item>
+          <item row="5" column="1">
+           <widget class="QComboBox" name="comboBoxReliable">
+            <property name="currentIndex">
+             <number>3</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>不可靠</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>低可靠</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>较可靠</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>可靠</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>高可靠</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="3" column="4" colspan="2">
+           <widget class="QLineEdit" name="lineEditHeightR_3">
+            <property name="text">
+             <string>0.7</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="7">
+           <widget class="QComboBox" name="comboBoxMature">
+            <property name="currentIndex">
+             <number>2</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>未成熟</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>低成熟</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>成熟</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>高成熟</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>过成熟</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="2" column="3">
+           <widget class="QLabel" name="label_36">
+            <property name="text">
+             <string>TOC含量（%）</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="label_41">
+            <property name="text">
+             <string>生烃强度</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_32">
+            <property name="text">
+             <string>层位</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="6">
+           <widget class="QLabel" name="label_37">
+            <property name="text">
+             <string>S+S2 (mg/g)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="3">
+           <widget class="QLabel" name="label_38">
+            <property name="text">
+             <string>Ro (%)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="3">
+           <widget class="QLabel" name="label_42">
+            <property name="text">
+             <string>排烃强度</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="4">
+           <widget class="QComboBox" name="comboBoxOK">
+            <property name="currentIndex">
+             <number>1</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>低</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>中等</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>高</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>很高</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="4" column="7">
+           <widget class="QComboBox" name="comboBoxKStage">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>一期</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>两期</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>多期</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="6">
+           <widget class="QLabel" name="label_34">
+            <property name="text">
+             <string>面积（平方公里）</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="4">
+           <widget class="QLineEdit" name="lineEditHeightR_2">
+            <property name="text">
+             <string>2.0</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QGroupBox" name="groupBox_5">
+         <property name="title">
+          <string>油气运移参数</string>
          </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>沥青</string>
+         <layout class="QGridLayout" name="gridLayout_7">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_45">
+            <property name="text">
+             <string>运移通道</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="comboBoxChannel">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>复合疏导</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>断层</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>砂体</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>不整合</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>裂缝</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_46">
+            <property name="text">
+             <string>运移距离（公里）</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLineEdit" name="lineEditAreaR_2">
+            <property name="text">
+             <string>100.0</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="4">
+           <widget class="QLabel" name="label_47">
+            <property name="text">
+             <string>油气充注期次</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="5">
+           <widget class="QComboBox" name="comboBoxTStage">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>一次</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>两次</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>多次</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QGroupBox" name="groupBox_6">
+         <property name="title">
+          <string>保存条件参数</string>
          </property>
-        </item>
-       </widget>
-       <widget class="QComboBox" name="comboBoxWellOil">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>50</y>
-          <width>70</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="currentIndex">
-         <number>0</number>
-        </property>
-        <item>
-         <property name="text">
-          <string>荧光</string>
+         <layout class="QGridLayout" name="gridLayout_8">
+          <item row="0" column="0">
+           <widget class="QLabel" name="label_48">
+            <property name="text">
+             <string>地层压力系数</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="lineEditPressure"/>
+          </item>
+          <item row="0" column="2">
+           <widget class="QLabel" name="label_49">
+            <property name="text">
+             <string>后期保存情况</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="3">
+           <widget class="QLineEdit" name="lineEditStore"/>
+          </item>
+          <item row="0" column="4">
+           <widget class="QLabel" name="label_50">
+            <property name="text">
+             <string>地表油气显示</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="5">
+           <widget class="QComboBox" name="comboBoxGround">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>无</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>油苗</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>沥青</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="label_51">
+            <property name="text">
+             <string>井中油气显示</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="comboBoxWellOil">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>荧光</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>油迹</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>油斑</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>油浸</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>饱含油</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QLabel" name="label_52">
+            <property name="text">
+             <string>地层水性质</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QComboBox" name="comboBoxWater">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <item>
+             <property name="text">
+              <string>硫酸钠型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>碳酸氢钠型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>氯化镁型</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>氯化钙型</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <spacer name="verticalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
          </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>油迹</string>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>18</width>
+           <height>27</height>
+          </size>
          </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>油斑</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>油浸</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>饱含油</string>
-         </property>
-        </item>
-       </widget>
-       <widget class="QLabel" name="label_51">
-        <property name="geometry">
-         <rect>
-          <x>20</x>
-          <y>50</y>
-          <width>44</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>井中油气显示</string>
-        </property>
-       </widget>
-       <widget class="QComboBox" name="comboBoxWater">
-        <property name="geometry">
-         <rect>
-          <x>280</x>
-          <y>50</y>
-          <width>70</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="currentIndex">
-         <number>0</number>
-        </property>
-        <item>
-         <property name="text">
-          <string>硫酸钠型</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>碳酸氢钠型</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>氯化镁型</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>氯化钙型</string>
-         </property>
-        </item>
-       </widget>
-       <widget class="QLabel" name="label_52">
-        <property name="geometry">
-         <rect>
-          <x>220</x>
-          <y>50</y>
-          <width>44</width>
-          <height>20</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>地层水性质</string>
-        </property>
-       </widget>
-      </widget>
+        </spacer>
+       </item>
+      </layout>
      </widget>
      <widget class="QWidget" name="tabEngineer">
       <attribute name="title">
@@ -1423,6 +1317,49 @@
        <string>地面参数</string>
       </attribute>
      </widget>
+    </widget>
+   </item>
+   <item row="0" column="2">
+    <spacer name="horizontalSpacer">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>338</width>
+       <height>20</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item row="0" column="1">
+    <widget class="QComboBox" name="comboBoxWell">
+     <property name="minimumSize">
+      <size>
+       <width>200</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>200</width>
+       <height>16777215</height>
+      </size>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0">
+    <widget class="QLabel" name="label">
+     <property name="text">
+      <string>目标井</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="2">
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
     </widget>
    </item>
   </layout>

@@ -30,6 +30,7 @@
 #include "xdlgabout.h"
 
 #include "xdlgupdatesgy.h"
+#include "xdlgwellargu.h"
 
 #include "xseismicutmtool.h"
 #include <qfile.h>
@@ -355,7 +356,8 @@ void CMainWindow::slotImportWavelet()
 
 void CMainWindow::slotWellLocation()
 {
-
+	XDlgWellArgu *pDlg = new XDlgWellArgu(nullptr);
+	pDlg->show();
 }
 
 void CMainWindow::slotCreateView()
