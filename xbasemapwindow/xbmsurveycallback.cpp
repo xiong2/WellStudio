@@ -121,6 +121,11 @@ void CXBMSurveyCallback::_Process(osg::Node* node, osg::NodeVisitor* nv)
 				if (!pObj)
 					continue;
 
+				if (!m_vecObj.isEmpty())
+				{
+					if (!CXCombinedLine::IsTwoObjectIntersect(pObj, m_vecObj.last()))
+						continue;
+				}
 				m_vecObj << pObj;
 			}
 

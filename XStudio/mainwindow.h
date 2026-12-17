@@ -39,6 +39,9 @@ private slots:
 	void slotImportFromFiles();
 	void slotImportWavelet();
 	void slotCreateSeismicWorkArea();
+
+	void slotWellLocation();
+
 	//! @brief	View
 	void slotCreateView();
 	void slotActiveView(QMdiSubWindow *);

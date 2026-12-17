@@ -115,8 +115,15 @@
     <addaction name="actionHelp"/>
     <addaction name="actionFAQ"/>
    </widget>
+   <widget class="QMenu" name="menu_3">
+    <property name="title">
+     <string>井位论证</string>
+    </property>
+    <addaction name="actionWell"/>
+   </widget>
    <addaction name="menuFile"/>
    <addaction name="menuImport"/>
+   <addaction name="menu_3"/>
    <addaction name="menuWindow"/>
    <addaction name="menuTools"/>
    <addaction name="menuHelp"/>
@@ -680,6 +687,18 @@
    </property>
    <property name="toolTip">
     <string>Import Fracture Patches</string>
+   </property>
+  </action>
+  <action name="actionWell">
+   <property name="icon">
+    <iconset resource="../xconsole/x.qrc">
+     <normaloff>:/Icon/Well.png</normaloff>:/Icon/Well.png</iconset>
+   </property>
+   <property name="text">
+    <string>井位论证</string>
+   </property>
+   <property name="toolTip">
+    <string>井位论证流程</string>
    </property>
   </action>
  </widget>

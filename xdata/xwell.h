@@ -80,7 +80,7 @@ public:
 
 	virtual QStringList GetDescription();
 
-	virtual bool RemoveOneChild(CXObject* pChild) override;
+	//virtual bool RemoveOneChild(CXObject* pChild) override;
 
 	///@brief Get well path instance.
 	CXWellPath* GetWellPath();

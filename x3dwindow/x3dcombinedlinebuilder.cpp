@@ -92,8 +92,7 @@ osg::Geometry* CX3DCombinedLineBuilder::_BuildSectionGeom()
 
 osg::StateSet * CX3DCombinedLineBuilder::_BuildTextureState()
 {
-	//float *pSectionData = m_pCLine->GetData();
-	float *pSectionData = nullptr;
+	float *pSectionData = m_pCLine->GetData();
 	if (!pSectionData)
 		return nullptr;
 

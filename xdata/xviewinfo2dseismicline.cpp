@@ -7,7 +7,7 @@ CXViewInfo2DSeismicLine::CXViewInfo2DSeismicLine()
 	SetNameSize(10);
 	SetNameFont(QString::fromLatin1("Arial"));
 	SetLineWidth(1);
-	SetColormapName("rainbow");
+	SetColormapName("red_white_dkblue");
 }
 
 void CXViewInfo2DSeismicLine::SetViewObjectID(const QUuid& objID)

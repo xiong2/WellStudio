@@ -69,14 +69,14 @@ CXObject* CXWell::GetFolder(EXObjectType eObjType, bool bCreate)
 }
 
 
-bool CXWell::RemoveOneChild(CXObject *pChild)
-{
-	//	Do not allow remove well path child.
-	if (pChild->GetObjectType() == EXWellPath)
-		return false;
-
-	return CXObject::RemoveOneChild(pChild);
-}
+//bool CXWell::RemoveOneChild(CXObject *pChild)
+//{
+//	//	Do not allow remove well path child.
+//	if (pChild->GetObjectType() == EXWellPath)
+//		return false;
+//
+//	return CXObject::RemoveOneChild(pChild);
+//}
 
 void CXWell::GetWellPosition(double& dX, double& dY)
 {

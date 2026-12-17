@@ -1,4 +1,4 @@
-#include <qpolygon.h>
+Ôªø#include <qpolygon.h>
 #include <qfile.h>
 #include "xcombinedline.h"
 #include "xobjectfactory.h"
@@ -68,21 +68,21 @@ bool CXCombinedLine::SerializeData(CXArchive& ar)
 
 QString CXCombinedLine::GetTypeString()
 {
-	return u8"¡™∫œ≤‚œﬂ";
+	return u8"ËÅîÂêàÊµãÁ∫ø";
 }
 
 QStringList CXCombinedLine::GetDescription()
 {
 	QStringList sList;
-	sList << u8"≤…—˘º‰∏Ù" << QString::number(m_dZStep, 'f', 0);
-	sList << u8"—˘µ„ ˝ƒø" << QString::number(m_nSample);
-	sList << u8"∆ √Ê ˝ƒø" << QString::number(m_vecSection.size());
+	sList << u8"ÈááÊ†∑Èó¥Èöî" << QString::number(m_dZStep, 'f', 0);
+	sList << u8"ÊØèÈÅìÊ†∑ÁÇπÊï∞" << QString::number(m_nSample);
+	sList << u8"ÂâñÈù¢Êï∞" << QString::number(m_vecSection.size());
 
 	int nTrace = 0;
 	for (CXOneSection section : m_vecSection)
 		nTrace += section.m_vecInd.size();
 
-	sList << u8"◊‹µ¿ ˝" << QString::number(nTrace);
+	sList << u8"ÊÄªÈÅìÊï∞" << QString::number(nTrace);
 
 	return sList;
 }
@@ -208,7 +208,7 @@ bool CXCombinedLine::IsTwoObjectIntersect(CXObject* pObj1, CXObject* pObj2)
 	if (pSurvey1 && pSurvey2)
 		return isTwoSurveyIntersect(pSurvey1, pSurvey2);
 	else if (pLine1 && pLine2)
-		return pLine1->IsIntersected(pLine2);
+		return !pLine1->IsIntersected(pLine2).isNull();
 	else if (pSurvey1)
 		return IsLineIntersectSurvey(pLine2, pSurvey1);
 	else
@@ -390,6 +390,32 @@ CXCombinedLine* CXCombinedLine::CreateOneInstance(QVector<CXObject *> vecObj, QP
 			else
 			{
 				//	2D ~ 3D.
+				QVector<QPointF> vecInts;
+				if (!IsLineIntersectSurvey(pLastLine, pSurvey, &vecInts))
+				{
+					qDebug() << "Something error!";
+					return nullptr;
+				}
+				QPointF newP = vecInts[0];
+				int iIDX1 = pLastLine->PointOnLine(prePoint);
+				int iIDX2 = pLastLine->PointOnLine(newP);
+				CXOneSection section;
+				section.m_refID = pLastLine->GetObjectID();
+				float* pData = populateOneSection(section, iIDX1, iIDX2);
+				vecSection << section;
+				vecBuff << pData;
+
+				QPolygon poly = createOneSegment(pSurvey, newP, polyline[i]);
+				CXOneSection section2;
+				section2.m_refID = pSurvey->GetObjectID();
+				section2.m_vecInd = poly;
+				pData = populateOneSection(section2);
+
+				vecSection << section2;
+				vecBuff << pData;
+
+				pLastSurvey = pSurvey;
+				pLastLine = nullptr;
 			}
 		}
 		else
@@ -421,6 +447,23 @@ CXCombinedLine* CXCombinedLine::CreateOneInstance(QVector<CXObject *> vecObj, QP
 			else
 			{
 				//	2D ~2D
+				QPointF newP = pLine->IsIntersected(pLastLine);
+				if (newP.isNull())
+				{
+					qDebug() << "Something error!";
+					return nullptr;
+				}
+
+				int iIDX1 = pLastLine->PointOnLine(prePoint);
+				int iIDX2 = pLastLine->PointOnLine(newP);
+				CXOneSection section;
+				section.m_refID = pLastLine->GetObjectID();
+				float* pData = populateOneSection(section, iIDX1, iIDX2);
+				vecSection << section;
+				vecBuff << pData;
+
+				prePoint = newP;
+				pLastLine = pLine;
 			}
 		}
 	}

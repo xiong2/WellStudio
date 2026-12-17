@@ -1,5 +1,6 @@
 ﻿#include <qmessagebox.h>
 #include <qvalidator.h>
+#include <qdebug.h>
 #include "xdlgcutdatalines.h"
 #include "x2dsurvey.h"
 #include "xseismicdataline.h"
@@ -83,9 +84,17 @@ void XDlgCutDataLines::accept()
 	{
 		CXSeismicDataLine* pLine = dynamic_cast<CXSeismicDataLine *>(pObj);
 		if (!pLine)
+		{
+			qDebug() << "Something error!";
 			continue;
+		}
 
-		pLine->ResetLine(dNSZ, dNEZ, ui.doubleSpinBox->value(), dEng);
+		if (!pLine->ResetLine(dNSZ, dNEZ, ui.doubleSpinBox->value(), dEng))
+		{
+			qDebug() << "Something error!";
+			continue;
+		}
+
 		CXAlgorithmUtility::CalculateHistogram(pLine->GetDataFileName(), nK, pLine);
 	}
 }

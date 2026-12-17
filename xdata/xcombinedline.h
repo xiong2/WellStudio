@@ -51,6 +51,14 @@ public:
 		dStep = m_dZStep;
 	}
 
+	float* GetData()
+	{
+		if (!m_pDataInMem)
+			LoadData();
+
+		return m_pDataInMem;
+	}
+
 protected:
 	virtual void _SetSelfDimension() override;
 

@@ -456,6 +456,8 @@ bool CXSeismicDataLine::ResetLine(double dSZ, double dEZ, double dZStep, float f
 	_WriteData();
 
 	SetNeedCalcDimension();
+	SetNeedCalculateHistogram();
+	SetModifiedFlag();
 
 	return true;
 }

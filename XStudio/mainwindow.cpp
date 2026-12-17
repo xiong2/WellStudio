@@ -71,6 +71,8 @@ CMainWindow::CMainWindow(QWidget *parent, Qt::WindowFlags flags)
 	connect(ui.actionImportWavelet, &QAction::triggered, this, &CMainWindow::slotImportWavelet);
 	connect(ui.actionImportFracturePatch, &QAction::triggered, this, &CMainWindow::slotImportFromFiles);
 
+	connect(ui.actionWell, &QAction::triggered, this, &CMainWindow::slotWellLocation);
+
 	// View
 	connect(ui.actionLog_View, &QAction::triggered, this, &CMainWindow::slotCreateView);
 	connect(ui.actionCrossplot_view, &QAction::triggered, this, &CMainWindow::slotCreateView);
@@ -208,6 +210,8 @@ void CMainWindow::EnableActions(bool bEnable)
 	ui.actionImportWavelet->setEnabled(bEnable);
 	ui.actionImportFracturePatch->setEnabled(bEnable);
 	ui.actionCreateSeismicArea->setEnabled(bEnable);
+
+	ui.actionWell->setEnabled(bEnable);
 
 	ui.actionLog_View->setEnabled(bEnable);
 	ui.actionCrossplot_view->setEnabled(bEnable);
@@ -347,6 +351,11 @@ void CMainWindow::slotImportWavelet()
 {
 	CXDlgImportWavelet* pDlg = new CXDlgImportWavelet(nullptr);
 	pDlg->show();
+}
+
+void CMainWindow::slotWellLocation()
+{
+
 }
 
 void CMainWindow::slotCreateView()

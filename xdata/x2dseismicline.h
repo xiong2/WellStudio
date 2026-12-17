@@ -48,9 +48,11 @@ public:
 	///			-1 is returned and the point keeps unchanged.
 	int PointOnLine(QPointF& pt, double dTolerance = 200.);
 
-	///@brief	Whether this line intersects with the input line, checked segment
-	///			by segment; a degenerate line (less than 2 points) never intersects.
-	bool IsIntersected(CX2DSeismicLine* pLine);
+	///@brief	The intersection point of this line with the input line, checked
+	///			segment by segment; a degenerate line (less than 2 points) never
+	///			intersects. Returns a null QPointF() if there is no intersection
+	///			(check with isNull()).
+	QPointF IsIntersected(CX2DSeismicLine* pLine);
 
 	CXSeismicDataLine* GetDefaultSection(bool bIncludePrestack = false);
 
