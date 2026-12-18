@@ -23,6 +23,7 @@
     <file>../Icon/About.png</file>
     <file>../Icon/Add.png</file>
     <file>../Icon/Apply2All.png</file>
+    <file>../Icon/Apps.png</file>
     <file>../Icon/AreaIntensity.png</file>
     <file>../Icon/Axes.png</file>
     <file>../Icon/AxesGrids.png</file>
@@ -110,6 +111,7 @@
     <file>../Icon/OrthoSection.png</file>
     <file>../Icon/OrthoSectionNew.png</file>
     <file>../Icon/overwrite.png</file>
+    <file>../Icon/PaleoScan.png</file>
     <file>../Icon/PDG.png</file>
     <file>../Icon/PDGFolder.png</file>
     <file>../Icon/PDGNew.png</file>

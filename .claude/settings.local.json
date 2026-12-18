@@ -3,7 +3,14 @@
     "allow": [
       "PowerShell(Select-String -Path D:\\\\codes\\\\wellstudio\\\\WellStudio.sln -Pattern 'GlobalSection\\\\\\(SolutionConfigurationPlatforms' -Context 0,8 | ForEach-Object { $_.Context.PostContext })",
       "Bash(git *)",
-      "PowerShell(Resolve-DnsName *)"
+      "PowerShell(Resolve-DnsName *)",
+      "PowerShell(magick *)",
+      "Bash(echo \"=== definitions found: $?\")",
+      "Bash(echo \"tracked: $?\")",
+      "Bash(sed -n '60,130p' xconsole/xwindowmanager.cpp)",
+      "Bash(sed -n '270,300p' xconsole/xwindowmanager.cpp)",
+      "Bash(echo \"remaining refs: $?\")",
+      "PowerShell(Test-Path *)"
     ]
   }
 }

@@ -26,7 +26,7 @@ Prerequisites (see README.md):
   - `LAPACK`, `OSG_INCLUDE`, `OSG_LIB` pointing into the 3rdparty archive
   - `PATH` must include `%LAPACK%\bin` and the OSG `bin` directory (next to `OSG_LIB`) for runtime DLLs
 
-The solution contains 18 projects; **XStudio** is its only executable. Everything else is a DLL or static library, so a build of XStudio transitively builds the whole stack. **XLicense** (license tool, depends only on xbasic) has a `.vcxproj` in its directory but is **not in the solution** — build it separately with `msbuild XLicense\XLicense.vcxproj`. `TMInversion/` and `TMProj/` are stale leftovers (only `.vcxproj.user` + build output), not projects.
+The solution contains 17 projects; **XStudio** is its only executable. Everything else is a DLL or static library, so a build of XStudio transitively builds the whole stack. **XLicense** (license tool, depends only on xbasic) has a `.vcxproj` in its directory but is **not in the solution** — build it separately with `msbuild XLicense\XLicense.vcxproj`. `TMInversion/` and `TMProj/` are stale leftovers (only `.vcxproj.user` + build output), not projects.
 
 There is no test framework in this repository.
 
@@ -40,7 +40,6 @@ xbasic  xdata  xdataplus  xgeomodel  xalgorithm
                     xgraphicview (depends only on xgui's xscene, xdata, xbasic)
    viewer DLLs: xlogview, xcrossplot, xhistogramplot, xsectionwindow,
                 x3dwindow (heaviest deps), xbasemapwindow (depends on x3dwindow)
-   gsviewer (static lib, geological-stress views built on xbasemapwindow)
    └→ xconsole (ties together nearly everything) → XStudio
 ```
 
@@ -48,7 +47,7 @@ xbasic  xdata  xdataplus  xgeomodel  xalgorithm
 - **xdata**: domain data model. Files use the `gs*` prefix (geosteering/geological-stress model: horizons, faults, sections, rose diagrams, stress maps, grids). Note: xdata contains UI code despite being a data layer — a known coupling problem.
 - **xdataplus**: numerical methods wrapping MKL/LAPACK; mixes C-style APIs with STL.
 - **xgui / xguiplus**: the largest widget module set. `xscene` in xgui is the central 3D/2D scene abstraction that xgraphicview and the viewer windows build on.
-- **Viewer projects** (`xlogview`, `xcrossplot`, `xhistogramplot`, `xsectionwindow`, `x3dwindow`, `xbasemapwindow`, `gsviewer`): each is a self-contained window type (log curves, cross plots, histograms, 2D sections, 3D, base map) registered into the app via **xconsole**'s `xwindowmanager` / `xmaintreewidget` tree console.
+- **Viewer projects** (`xlogview`, `xcrossplot`, `xhistogramplot`, `xsectionwindow`, `x3dwindow`, `xbasemapwindow`): each is a self-contained window type (log curves, cross plots, histograms, 2D sections, 3D, base map) registered into the app via **xconsole**'s `xwindowmanager` / `xmaintreewidget` tree console.
 - **XStudio**: main window, data loaders (`mainloader`), licensing (`aes256`, `simple_license`), resource data (`.tdb`, `.dic`, `.pal`, `.xmt` templates).
 - `shader/` holds GLSL (`surface.vert/frag`, `section.vert/frag`) loaded at runtime; `fonts/`, `Icon/` are assets.
 

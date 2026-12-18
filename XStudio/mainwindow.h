@@ -46,6 +46,9 @@ private slots:
 	void slotCreateView();
 	void slotActiveView(QMdiSubWindow *);
 	void slotSwitchWindowStyle();
+
+	void slotApps();
+
 	//! @brief	Tools
 	void slotTool();
 	void slotHelp();
@@ -62,6 +65,8 @@ private slots:
 
 private:
 	void _Init();
+
+	void registerOtherApps();
 
 	void updateRecentProjectsMenu();
 	void addRecentProject(QString);

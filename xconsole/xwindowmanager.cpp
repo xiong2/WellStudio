@@ -14,10 +14,6 @@
 #include "xbasemapwindow.h"
 #include "xtreeconsole.h"
 
-#include "gspdgwindow.h"
-#include "gsbasemapwindow.h"
-#include "gssectionwindow.h"
-
 CXWindowManager::CXWindowManager(): CXObject("Window Manager")
 {
 }
@@ -85,24 +81,6 @@ CXWindow* CXWindowManager::_CreateWindow(EXWindowType eType)
 		sName = "3D Basemap Window";
 		sName = _GetUnallocatedName(sName);
 		pNewWindow = new CXBaseMapWindow(sName);
-	}
-	else if (eType == eGSPDGWindow)
-	{
-		sName = "PDG Window";
-		sName = _GetUnallocatedName(sName);
-		pNewWindow = new GSPDGWindow(sName);
-	}
-	else if (eType == eGSBaseMap)
-	{
-		sName = "GS Basemap Window";
-		sName = _GetUnallocatedName(sName);
-		pNewWindow = new CGSBasemapWindow(sName);
-	}
-	else if (eType == eGSSectionWindow)
-	{
-		sName = "GS Section Window";
-		sName = _GetUnallocatedName(sName);
-		pNewWindow = new GSSectionWindow(sName);
 	}
 	else
 	{

@@ -7,6 +7,7 @@
 #include <QInputDialog>
 #include <QDesktopServices>
 #include <QMessageBox>
+#include <qprocess.h>
 
 #include "xglobal.h"
 #include "xconsole.h"
@@ -23,7 +24,6 @@
 
 #include "gsdlghorizonmanagement.h"
 #include "gsdlgstresscalculation.h"
-#include "gsdlgrsa.h"
 
 #include "xdlgimportwavelet.h"
 #include "xdlgtheowavelet.h"
@@ -51,7 +51,7 @@ CMainWindow::CMainWindow(QWidget *parent, Qt::WindowFlags flags)
 	connect(ui.actionOpen_Project, &QAction::triggered, this, &CMainWindow::slotOpenProject);
 	connect(ui.actionSave_Project, &QAction::triggered, this, &CMainWindow::slotSaveProject);
 	connect(ui.actionProject_Properties, &QAction::triggered, this, &CMainWindow::slotProjectProperties);
-    connect(ui.actionExit, &QAction::triggered, this, &CMainWindow::close);
+	connect(ui.actionExit, &QAction::triggered, this, &CMainWindow::close);
 	// I/O
 	connect(ui.actionImportWellHeader, &QAction::triggered, this, &CMainWindow::slotImportFromFiles);
 	connect(ui.actionImportWellPath, &QAction::triggered, this, &CMainWindow::slotImportFromFiles);
@@ -79,9 +79,9 @@ CMainWindow::CMainWindow(QWidget *parent, Qt::WindowFlags flags)
 	connect(ui.actionCrossplot_view, &QAction::triggered, this, &CMainWindow::slotCreateView);
 	connect(ui.actionHistogram_Window, &QAction::triggered, this, &CMainWindow::slotCreateView);
 	connect(ui.action3DWindow, &QAction::triggered, this, &CMainWindow::slotCreateView);
-	connect(ui.actionBasemap_Window,&QAction::triggered,this,&CMainWindow::slotCreateView);
+	connect(ui.actionBasemap_Window, &QAction::triggered, this, &CMainWindow::slotCreateView);
 	connect(ui.actionSection_Window, &QAction::triggered, this, &CMainWindow::slotCreateView);
-	
+
 	// Tools
 	connect(ui.actionTheoreticalWavelet, &QAction::triggered, this, &CMainWindow::slotTool);
 	connect(ui.actionTemplates, &QAction::triggered, this, &CMainWindow::slotTool);
@@ -102,7 +102,7 @@ CMainWindow::CMainWindow(QWidget *parent, Qt::WindowFlags flags)
 
 	connect(ui.actionSwitchWindowStyle, &QAction::triggered, this, &CMainWindow::slotSwitchWindowStyle);
 	connect(dynamic_cast<QMdiArea*>(centralWidget()), &QMdiArea::subWindowActivated, this, &CMainWindow::slotActiveView);
-	
+
 	EnableActions(false);
 }
 
@@ -142,7 +142,7 @@ void CMainWindow::_Init()
 	ui.action3DWindow->setData(e3DWindow);
 	ui.actionSection_Window->setData(eSectionWindow);
 	ui.actionBasemap_Window->setData(e3DBaseMap);
-	
+
 	ui.actionPDG_Window->setData(eGSPDGWindow);
 	ui.actionGSBasemap_Window->setData(eGSBaseMap);
 	ui.actionGSSection_Window->setData(eGSSectionWindow);
@@ -151,12 +151,12 @@ void CMainWindow::_Init()
 	//ui.menuView->addAction(ui.dockWindowTree->toggleViewAction());
 
 	int i;
-	for(i = 0; i < MAX_RECENTPROJECTS; i++)
+	for (i = 0; i < MAX_RECENTPROJECTS; i++)
 	{
 		m_pRecentProjects[i] = new QAction(this);
 		m_pRecentProjects[i]->setVisible(false);
 		connect(m_pRecentProjects[i], &QAction::triggered, this, &CMainWindow::slotOpenProject);
-	
+
 		ui.menuFile->insertAction(ui.actionExit, m_pRecentProjects[i]);
 	}
 
@@ -165,7 +165,55 @@ void CMainWindow::_Init()
 
 	updateRecentProjectsMenu();
 
-	//qDebug() << "The screen size is " << QApplication::desktop()->geometry();
+	registerOtherApps();
+}
+
+void CMainWindow::registerOtherApps()
+{
+	QString sFile = "OtherApps.csv";
+	QString sFullName = "";
+	QDir dir(QCoreApplication::applicationFilePath());
+
+	while (dir.cdUp())
+	{
+		if (QFile::exists(dir.absolutePath() + QDir::separator() + sFile))
+		{
+			sFullName = dir.absolutePath() + QDir::separator() + sFile;
+			break;
+		}
+
+		QStringList strDirList = dir.entryList(QDir::Dirs);
+
+		if (strDirList.contains("XStudio"))
+		{
+			QString strPath = dir.absolutePath();
+			sFullName + QDir::separator() + "XStudio" + QDir::separator() + sFile;
+			break;
+		}
+	}
+
+	QFile qFile(sFullName);
+	if (!qFile.open(QIODevice::ReadOnly))
+		return;
+
+	QTextStream stream(&qFile);
+	while (!stream.atEnd())
+	{
+		QString sLine = stream.readLine();
+		QStringList sList = sLine.split(",");
+		if (sList.size() < 2)
+			continue;
+
+		QString sIcon = ::GetIconPath() + "Apps.png";
+		if (sList.size() == 3)
+			sIcon = sList[2];
+
+		QAction *pAction = new QAction(QIcon(sIcon), sList[0]);
+		pAction->setData(sList[1]);
+
+		connect(pAction, &QAction::triggered, this, &CMainWindow::slotApps);
+		ui.menu_4->addAction(pAction);
+	}
 }
 
 void CMainWindow::updateRecentProjectsMenu()
@@ -177,7 +225,7 @@ void CMainWindow::updateRecentProjectsMenu()
 	int i, iNumRecents = qMin(sListProjects.size(), static_cast<int>(MAX_RECENTPROJECTS));
 	m_pSeperator->setVisible(iNumRecents > 0);
 
-	for(i = 0; i < iNumRecents; i++)
+	for (i = 0; i < iNumRecents; i++)
 	{
 		QString sText = QString("&%1 %2").arg(i + 1).arg(sListProjects[i]);
 		m_pRecentProjects[i]->setText(sText);
@@ -185,7 +233,7 @@ void CMainWindow::updateRecentProjectsMenu()
 		m_pRecentProjects[i]->setVisible(true);
 	}
 
-	for(; i < MAX_RECENTPROJECTS; i++)
+	for (; i < MAX_RECENTPROJECTS; i++)
 		m_pRecentProjects[i]->setVisible(false);
 }
 
@@ -220,7 +268,7 @@ void CMainWindow::EnableActions(bool bEnable)
 	ui.action3DWindow->setEnabled(bEnable);
 	ui.actionBasemap_Window->setEnabled(bEnable);
 	ui.actionSection_Window->setEnabled(bEnable);
-	
+
 	ui.actionTheoreticalWavelet->setEnabled(bEnable);
 	ui.actionTemplates->setEnabled(bEnable);
 
@@ -282,19 +330,19 @@ bool CMainWindow::IsMDI()
 void CMainWindow::slotImportFromFiles()
 {
 	CXDataImporter importer;
-	if(	ui.actionImportWellHeader == sender())
+	if (ui.actionImportWellHeader == sender())
 	{
 		importer.ImportData(eWellHeaderASCII);
 	}
-	else if(ui.actionImportFaultPolygon == sender())
+	else if (ui.actionImportFaultPolygon == sender())
 	{
 		importer.ImportData(eFaultPolygonASCII);
 	}
-	else if(ui.actionImportFaultStick == sender())
+	else if (ui.actionImportFaultStick == sender())
 	{
 		importer.ImportData(eFaultSticksASCII);
 	}
-	else if(ui.actionImportPoints == sender())
+	else if (ui.actionImportPoints == sender())
 	{
 		importer.ImportData(e3DPointsASCII);
 	}
@@ -416,11 +464,6 @@ void CMainWindow::slotGSM()
 		GSDlgStressCalculation dlg;
 		dlg.exec();
 	}
-	else if (sender() == ui.actionRegional_Stress_Analysis)
-	{
-		GSDlgRSA dlg;
-		dlg.exec();
-	}
 	else if (sender() == ui.actionAdd_to_tool_bar)
 	{
 		if (ui.actionAdd_to_tool_bar->isChecked())
@@ -479,55 +522,6 @@ void CMainWindow::slotFAQ()
 {
 	XDlgAbout dlg(this);
 	dlg.exec();
-#if 0
-	CXSeismicUTMTool utm;
-	utm.InitSize(1985, 1246, 1, 640, 1476, 1);
-	utm.InitCoordinates(1985, 640, 625112., 5105203,
-		1985, 2115, 639065., 5100399.,
-		3230, 2115, 643117., 5112171.);
-
-	QFile qInFile("d:/testdata/well.csv");
-	qInFile.open(QIODevice::ReadOnly);
-	QTextStream inStream(&qInFile);
-	QFile qOutFile("d:/tmp/well.csv");
-	qOutFile.open(QIODevice::WriteOnly);
-	QTextStream outStream(&qOutFile);
-	double x, y;
-	//while (!inStream.atEnd())
-	//{
-	//	QString sLine = inStream.readLine();
-	//	QStringList sListValue = sLine.simplified().split(" ");
-
-	//	int iLine = (int)(sListValue[2].toDouble());
-	//	int iCdp = (int)(sListValue[3].toDouble());
-	//	utm.LineToXY(iLine, iCdp, x, y);
-	//	QString sX = QString::number(x, 'f', 2);
-	//	QString sY = QString::number(y, 'f', 2);
-
-	//	sLine.replace(10, sX.length(), sX);
-	//	sLine.replace(25, sY.length(), sY);
-
-	//	outStream << sLine << endl;
-	//}
-	QString sLine = inStream.readLine();
-	while (!inStream.atEnd())
-	{
-		QString sLine = inStream.readLine();
-		QStringList sListValue = sLine.simplified().split(",");
-		if (sListValue.size() != 4)
-			continue;
-
-		x = sListValue[1].toDouble();
-		y = sListValue[2].toDouble();
-		int line, cdp;
-		utm.XYToLine(x, y, line, cdp);
-
-		outStream << sLine << "," << QString::number(line) << "," << QString::number(cdp) << endl;
-	}
-
-	qInFile.close();
-	qOutFile.close();
-#endif
 }
 
 void CMainWindow::slotActiveView(QMdiSubWindow *pSubWindow)
@@ -548,7 +542,7 @@ void CMainWindow::slotNewProject()
 
 	CXProject *pProject = pConsole->NewProject();
 
-	if(pProject)
+	if (pProject)
 	{
 		setWindowTitle(::g_strProductName + ": " + pProject->GetObjectName());
 		EnableActions();
@@ -560,7 +554,7 @@ void CMainWindow::slotSaveProject()
 	::GetConsole()->SaveProject();
 
 	::SetProjectDirty(false);
-		
+
 	addRecentProject(::GetProject()->GetProjectPath() + ::GetProject()->GetObjectName() + ".rdb");
 }
 
@@ -575,18 +569,18 @@ void CMainWindow::slotOpenProject()
 	CXConsole *pConsole = ::GetConsole();
 
 	//	Close current project first, if there's one already opened.
-	if(!pConsole->CloseCurrentProject())
+	if (!pConsole->CloseCurrentProject())
 		return;
 
 	QString strProject = "";
 	QAction *pAction = qobject_cast<QAction *>(sender());
-	if(pAction)
+	if (pAction)
 	{
 		strProject = pAction->data().toString();
 	}
 
 	CXProject *pProject = pConsole->OpenProject(strProject);
-	if(pProject)
+	if (pProject)
 	{
 		setWindowTitle(::g_strProductName + ": " + pProject->GetObjectName());
 		EnableActions();
@@ -659,4 +653,23 @@ void CMainWindow::slotCreateSeismicWorkArea()
 {
 	CXCreateSeisWorkArea *pDlg = new CXCreateSeisWorkArea(this);
 	pDlg->show();
+}
+
+void CMainWindow::slotApps()
+{
+	QAction *pAction = dynamic_cast<QAction *>(sender());
+	if (!pAction)
+		return;
+
+	QString sPro = pAction->data().toString();
+	QStringList sListArgu;
+
+	bool bOK = QProcess::startDetached(sPro, sListArgu);
+
+	if (!bOK)
+	{
+		QString sErr = u8"�������� " + sPro + u8" ʧ�ܣ�";
+		QMessageBox::warning(this, u8"��������Ӧ��", sErr);
+		return;
+	}
 }
