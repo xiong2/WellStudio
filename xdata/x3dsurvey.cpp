@@ -140,8 +140,6 @@ CXObject* CX3DSurvey::GetFolder(EXObjectType eObjType, bool bCreate)
 			pFolder = new CXGeneralFolder(u8"≤„Œª", EXHorizonFolder, "HorizonFolder.png");
 		else if (eObjType == EXFaultFolder)
 			pFolder = new CXGeneralFolder(u8"∂œ≤„", EXFaultFolder, "FaultFolder.png");
-		else if (eObjType == EXGSFolder)
-			pFolder = new CXGeneralFolder(u8"”¶¡¶", EXGSFolder, "StressFolder.png");
 		else
 			return NULL;
 

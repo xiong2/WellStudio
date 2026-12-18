@@ -266,19 +266,6 @@ bool CXWindowManager::SerializeData(CXArchive &ar)
 					std::swap(*iter, *listObjID.begin());
 				}
 			}
-			else if (eType == eGSBaseMap)
-			{
-				auto iter = std::find_if(listObjID.begin(), listObjID.end(), [](const QUuid& id) {
-					EXObjectType eObjType = GetObjectByID(id)->GetObjectType();
-					return eObjType == EXGSStressMap || eObjType == EXGS3DHorizonDepth
-						|| eObjType == EXGS3DHorizonTWT || eObjType == EXGS3DHorizonIso
-						|| eObjType == EXGS3DHorizonAtt;
-				});
-				if (iter != listObjID.end())
-				{
-					std::swap(*iter, *listObjID.begin());
-				}
-			}
 
 			for (const QUuid& id : listObjID)
 			{				

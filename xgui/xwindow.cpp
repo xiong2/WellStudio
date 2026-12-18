@@ -42,11 +42,6 @@
 #include "xviewinfoprestackgather.h"
 #include "xviewinfo3dpoints.h"
 
-#include "gs3dhorizonviewinfo.h"
-#include "gsstressmapviewinfo.h"
-#include "gssectionviewinfo.h"
-#include "gsrosediagramviewinfo.h"
-
 CXWindow::CXWindow(QString sName, QWidget *parent, Qt::WindowFlags f):
 m_sName(sName), QMainWindow(parent, f), IKEIO()
 {
@@ -61,10 +56,6 @@ CXWindow::~CXWindow()
 
 void CXWindow::InitWindow()
 {
-	if (m_eWindowType == eGSBaseMap || m_eWindowType == eGSPDGWindow
-		|| m_eWindowType == eGSSectionWindow || m_eWindowType == eGSFRGWindow)
-		return;
-
 	m_pView = new CXGraphicsView(GetScene(), m_eWindowType);
 	m_pView->setAlignment(Qt::AlignLeft | Qt::AlignTop);
 
@@ -156,9 +147,7 @@ CXViewInfoObject* CXWindow::GetObjectViewInfo(const QUuid& objID)
 		{
 			pViewInfo = new CXViewInfo3DFracturePatches;
 		}
-		else if (eObjType == EX3DSurface || eObjType == EX3DHorizon
-			|| eObjType == EXGS3DHorizonTWT || eObjType == EXGS3DHorizonDepth
-			|| eObjType == EXGS3DHorizonIso || eObjType == EXGS3DHorizonAtt)
+		else if (eObjType == EX3DSurface || eObjType == EX3DHorizon)
 		{
 			pViewInfo = new CXViewInfoSurface;
 		}
@@ -215,9 +204,7 @@ CXViewInfoObject* CXWindow::GetObjectViewInfo(const QUuid& objID)
 		{
 			pViewInfo = new CXViewInfoWellPath;
 		}
-		else if (eObjType == EX3DSurface || eObjType == EX3DHorizon
-			|| eObjType == EXGS3DHorizonTWT || eObjType == EXGS3DHorizonDepth
-			|| eObjType == EXGS3DHorizonIso || eObjType == EXGS3DHorizonAtt)
+		else if (eObjType == EX3DSurface || eObjType == EX3DHorizon)
 		{
 			pViewInfo = new CXViewInfoSurface;
 		}
@@ -319,22 +306,6 @@ CXViewInfoObject* CXWindow::GetObjectViewInfo(const QUuid& objID)
 				pViewInfo->SetNeedColormap(false);
 			}
 		}
-		break;
-	case eGSSectionWindow:
-	case eGSBaseMap:
-	case eGSPDGWindow:
-	case eGSFRGWindow:
-		if (eObjType == EXGS3DHorizonTWT || eObjType == EXGS3DHorizonDepth 
-			|| eObjType == EXGS3DHorizonIso || eObjType == EXGS3DHorizonAtt)
-			pViewInfo = new GS3DHorizonViewInfo;
-		else if (eObjType == EXGSStressMap)
-			pViewInfo = new GSStressMapViewInfo;
-		else if (eObjType == EXGSSection)
-			pViewInfo = new GSSectionViewInfo;
-		else if (eObjType == EXGSRoseDiagram)
-			pViewInfo = new GSRoseDiagramViewInfo;
-		else
-			pViewInfo = new CXViewInfoObject;
 		break;
 	default:
 		throw std::invalid_argument("received invalid window type");

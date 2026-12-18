@@ -28,13 +28,8 @@ EXFractureAnalysisAVO,
 EXHorizonAttributeFolder,
 EXFractureInversionFolder,
 EXAnisotropyForwardingFolder,
-EXGSFolder,
-EXGSFolderHorizon,
-EXGSFolderSection,
-EXGSFolderPDG,
 EXFracturePatchFolder,
-EXCLineFolder,
-EXGSFolderStage
+EXCLineFolder
 END_REGISTER_OBJECT_TO_FACTORY(CXGeneralFolder)
 
 CXGeneralFolder::CXGeneralFolder(const QString& strName)

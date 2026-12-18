@@ -37,12 +37,6 @@
 #include "xwindow.h"
 #include "xpageprestackgathervis.h"
 #include "xpage3dpoints.h"
-
-#include "gsbm3dhorizonvispage.h"
-#include "gsbmrosediagramvispage.h"
-#include "gsbmstressmapvispage.h"
-#include "gsbmsectionvispage.h"
-#include "gssecsectionvispage.h"
 #include "xpagediagram.h"
 
 CXDlgProperty::CXDlgProperty(QWidget *parent,CXObject *pObject, CXWindow* pWindow)
@@ -200,37 +194,6 @@ void CXDlgProperty::_AddVisPage()
 			m_pVisPage = new CXPageSection3DHorizonVis(this, pViewInfo);
 		}
 		break;
-	case EXGS3DHorizonTWT:
-	case EXGS3DHorizonDepth:
-	case EXGS3DHorizonIso:
-	case EXGS3DHorizonAtt:
-		if (eWinType == eGSBaseMap)
-		{
-			m_pVisPage = new GSBM3DHorizonVisPage(pViewInfo);
-		}
-		break;
-	case EXGSSection:
-		if (eWinType == eGSBaseMap)
-		{
-			m_pVisPage = new GSBMSectionVisPage(pViewInfo);
-		}
-		if (eWinType == eGSSectionWindow)
-		{
-			m_pVisPage = new GSSecSectionVisPage(pViewInfo);
-		}
-		break;
-	case EXGSStressMap:
-		if (eWinType == eGSBaseMap)
-		{
-			m_pVisPage = new GSBMStressMapVisPage(pViewInfo);
-		}
-		break;
-	case EXGSRoseDiagram:
-		if (eWinType == eGSBaseMap)
-		{
-			m_pVisPage = new GSBMRoseDiagramVisPage(pViewInfo);
-		}
-		break;
 	case EXGridModel:
 	case EXIntersectionGrid:
 		if (eWinType == e3DWindow)
@@ -370,9 +333,7 @@ void CXDlgProperty::_AddColormap()
 	if (!pViewInfo)
 		return;
 
-	if ((m_pObj->GetObjectType() == EX3DSurface || m_pObj->GetObjectType() == EX3DHorizon
-		|| m_pObj->GetObjectType() == EXGS3DHorizonTWT || m_pObj->GetObjectType() == EXGS3DHorizonDepth
-		|| m_pObj->GetObjectType() == EXGS3DHorizonIso || m_pObj->GetObjectType() == EXGS3DHorizonAtt)
+	if ((m_pObj->GetObjectType() == EX3DSurface || m_pObj->GetObjectType() == EX3DHorizon)
 		&& pViewInfo->GetAttributeObjID() != m_pObj->GetObjectID())
 		return;
 

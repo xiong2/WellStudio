@@ -95,29 +95,6 @@ enum EXObjectType
 	// MicroSeismic data
 	EXMicroSeismicData		= 70000,	
 
-	//	Special for GSM
-	EXGSGeologicStage		= 75000,
-	EXGSSection				= 75100,
-	EXGS3DHorizonTWT		= 75200,
-	EXGS3DHorizonDepth		= 75210,
-	EXGS3DHorizonIso		= 75220,
-	EXGS3DHorizonAtt		= 75230,
-	EXGSAnticline			= 75300,
-	EXGSStructure			= 75310,
-	EXGSStressMap			= 75320,
-	EXGSRoseDiagram			= 75330,
-
-	EXGSFolder				= 75400,
-	EXGSFolderHorizon		= 75410,
-	EXGSFolderSection		= 75420,
-	EXGSFolderPDG			= 75430,
-	EXGSFolderStage			= 75440,
-
-	EXGSFaultTraces			= 75500,
-	EXGSPDG					= 75510,
-	EXGSFRG					= 75520,
-	EXGSWellTops			= 75530,
-
 	//	Reservoir model
 	EXReservoirModel		= 80000,
 	EXGridModel			= 81000,

@@ -336,7 +336,7 @@ void CX3dscene::UpdateLightingPosition()
 	for (auto iter = m_mapObjectToNodeBuilder.cbegin(); iter != m_mapObjectToNodeBuilder.cend(); ++iter)
 	{
 		CXObject* pObj = ::GetObjectByID(iter.key());
-		if (pObj && QList<EXObjectType>{EX3DSurface, EX3DSurfaceAtt, EX3DHorizon, EX3DHorizonAtt, EXGS3DHorizonAtt, EXGS3DHorizonTWT, EXGS3DHorizonDepth, EXGS3DHorizonIso}.contains(pObj->GetObjectType()))
+		if (pObj && QList<EXObjectType>{EX3DSurface, EX3DSurfaceAtt, EX3DHorizon, EX3DHorizonAtt}.contains(pObj->GetObjectType()))
 		{
 			iter.value()->UpdateNode(ELightToggle);
 		}
@@ -360,7 +360,7 @@ void CX3dscene::UpdateLightingViewInfo(int id)
 	for (auto iter = m_mapObjectToNodeBuilder.cbegin(); iter != m_mapObjectToNodeBuilder.cend(); ++iter)
 	{
 		CXObject* pObj = ::GetObjectByID(iter.key());
-		if (pObj && QList<EXObjectType>{EX3DSurface, EX3DSurfaceAtt, EX3DHorizon, EX3DHorizonAtt, EX3DHorizonAtt, EXGS3DHorizonAtt, EXGS3DHorizonTWT, EXGS3DHorizonDepth, EXGS3DHorizonIso}.contains(pObj->GetObjectType()))
+		if (pObj && QList<EXObjectType>{EX3DSurface, EX3DSurfaceAtt, EX3DHorizon, EX3DHorizonAtt, EX3DHorizonAtt}.contains(pObj->GetObjectType()))
 		{
 			iter.value()->UpdateNode(ELightToggle);
 		}

@@ -50,11 +50,7 @@ enum EXWindowType
 	e3DWindow,
 	eSectionWindowBlank,
 	eSectionWindow,
-	e3DBaseMap,
-	eGSSectionWindow,
-	eGSBaseMap,
-	eGSPDGWindow,
-	eGSFRGWindow
+	e3DBaseMap
 };
 
 enum EImportFileType

@@ -646,9 +646,6 @@
     <ClCompile Include="GeneratedFiles\Release\moc_xdlgcalsh.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
-    <ClCompile Include="gsdlghorizonmanagement.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsdlghorizonmanagement.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
@@ -1082,9 +1079,6 @@
     </CustomBuild>
     <CustomBuild Include="xdlgcalsh.ui">
       <Filter>Form Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="gsdlghorizonmanagement.h">
-      <Filter>Header Files</Filter>
     </CustomBuild>
     <CustomBuild Include="gsdlghorizonmanagement.ui">
       <Filter>Form Files</Filter>

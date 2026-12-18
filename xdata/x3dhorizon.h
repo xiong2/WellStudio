@@ -5,7 +5,6 @@
 #include "x3dsurface.h"
 #include "xseismicutmtool.h"
 #include "xdef.h"
-#include "gshorizongrid.h"
 
 using std::vector;
 
@@ -50,12 +49,6 @@ public:
 	static void GetFractureInfo(const QUuid& uuidDensity, const QUuid& uuidAzimuth, int ndX, int ndY, float fMinThreshold, float fMaxThreshold, vector<float>& vecDensity, vector<float>& vecAzimth, vector<float>& vecColor);
 
 	void SetObjectType(EXObjectType eObjType);
-
-	///	Resample to the new UTM and interpolate the data, if the parameter is null, resample on original UTM.
-	void Resample(CXSeismicUTMTool* pUTM = nullptr);
-
-	///	Resample to the new UTM with the specified bin size.
-	void Resample(float fBinSize);
 
 	int GetBaseSHDirection()
 	{
@@ -140,11 +133,6 @@ public:
 		SetModifiedFlag();
 	}
 
-	GSHorizonGrid& GetGrid()
-	{
-		return m_grid;
-	}
-
 private:
 	CXSeismicUTMTool m_utm;
 
@@ -160,7 +148,6 @@ private:
 	float			m_fPorePressure = 1.;
 	bool			m_bUsedByPP = false;
 	EHorizonType	m_eHType = eConformable;
-	GSHorizonGrid	m_grid;
 };
 
 

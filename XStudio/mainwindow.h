@@ -54,10 +54,6 @@ private slots:
 	void slotHelp();
 	void slotFAQ();
 
-	//	GSM
-	void slotGSM();
-	void slotGSMWindow();
-
 	// inversion
 	void slotAVOInversion();
 	void slotCSSI();

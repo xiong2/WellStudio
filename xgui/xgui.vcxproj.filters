@@ -289,9 +289,6 @@
     <ClInclude Include="GeneratedFiles\ui_gsdlgstresscalculation.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
-    <ClInclude Include="gscursoritem.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="GeneratedFiles\ui_gsbm3dhorizonvispage.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
@@ -1050,17 +1047,11 @@
     <ClCompile Include="GeneratedFiles\Release\moc_xpage3dpoints.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
-    <ClCompile Include="gsdlgcurvaturecalculation.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsdlgcurvaturecalculation.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Release\moc_gsdlgcurvaturecalculation.cpp">
       <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="gsdlgstresscalculation.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsdlgstresscalculation.cpp">
       <Filter>Generated Files\Debug</Filter>
@@ -1068,20 +1059,11 @@
     <ClCompile Include="GeneratedFiles\Release\moc_gsdlgstresscalculation.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
-    <ClCompile Include="gscursoritem.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="gsbm3dhorizonvispage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsbm3dhorizonvispage.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Release\moc_gsbm3dhorizonvispage.cpp">
       <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="gsbmrosediagramvispage.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsbmrosediagramvispage.cpp">
       <Filter>Generated Files\Debug</Filter>
@@ -1089,17 +1071,11 @@
     <ClCompile Include="GeneratedFiles\Release\moc_gsbmrosediagramvispage.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
-    <ClCompile Include="gsbmsectionvispage.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsbmsectionvispage.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Release\moc_gsbmsectionvispage.cpp">
       <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="gsbmstressmapvispage.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsbmstressmapvispage.cpp">
       <Filter>Generated Files\Debug</Filter>
@@ -1107,17 +1083,11 @@
     <ClCompile Include="GeneratedFiles\Release\moc_gsbmstressmapvispage.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
-    <ClCompile Include="gsdlgselecthorizon.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gsdlgselecthorizon.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Release\moc_gsdlgselecthorizon.cpp">
       <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="gssecsectionvispage.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_gssecsectionvispage.cpp">
       <Filter>Generated Files\Debug</Filter>
@@ -1625,50 +1595,26 @@
     <CustomBuild Include="xpage3dpoints.ui">
       <Filter>Form Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="gsdlgcurvaturecalculation.h">
-      <Filter>Header Files</Filter>
-    </CustomBuild>
     <CustomBuild Include="gsdlgcurvaturecalculation.ui">
       <Filter>Form Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="gsdlgstresscalculation.h">
-      <Filter>Header Files</Filter>
     </CustomBuild>
     <CustomBuild Include="gsdlgstresscalculation.ui">
       <Filter>Form Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="gsbm3dhorizonvispage.h">
-      <Filter>Header Files</Filter>
-    </CustomBuild>
     <CustomBuild Include="gsbm3dhorizonvispage.ui">
       <Filter>Form Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="gsbmrosediagramvispage.h">
-      <Filter>Header Files</Filter>
     </CustomBuild>
     <CustomBuild Include="gsbmrosediagramvispage.ui">
       <Filter>Form Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="gsbmsectionvispage.h">
-      <Filter>Header Files</Filter>
-    </CustomBuild>
     <CustomBuild Include="gsbmsectionvispage.ui">
       <Filter>Form Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="gsbmstressmapvispage.h">
-      <Filter>Header Files</Filter>
     </CustomBuild>
     <CustomBuild Include="gsbmstressmapvispage.ui">
       <Filter>Form Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="gsdlgselecthorizon.h">
-      <Filter>Header Files</Filter>
-    </CustomBuild>
     <CustomBuild Include="gsdlgselecthorizon.ui">
       <Filter>Form Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="gssecsectionvispage.h">
-      <Filter>Header Files</Filter>
     </CustomBuild>
     <CustomBuild Include="gssecsectionvispage.ui">
       <Filter>Form Files</Filter>

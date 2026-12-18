@@ -22,9 +22,6 @@
 #include "xdlgprojectproperties.h"
 #include "xprocessengine.h"
 
-#include "gsdlghorizonmanagement.h"
-#include "gsdlgstresscalculation.h"
-
 #include "xdlgimportwavelet.h"
 #include "xdlgtheowavelet.h"
 #include "xdlgabout.h"
@@ -87,15 +84,6 @@ CMainWindow::CMainWindow(QWidget *parent, Qt::WindowFlags flags)
 	connect(ui.actionTemplates, &QAction::triggered, this, &CMainWindow::slotTool);
 	connect(ui.actionUpdateSEGY, &QAction::triggered, this, &CMainWindow::slotTool);
 
-	// GSM
-	connect(ui.actionHorizon_Management, &QAction::triggered, this, &CMainWindow::slotGSM);
-	connect(ui.actionStress_Calculation, &QAction::triggered, this, &CMainWindow::slotGSM);
-	connect(ui.actionRegional_Stress_Analysis, &QAction::triggered, this, &CMainWindow::slotGSM);
-	connect(ui.actionPDG_Window, &QAction::triggered, this, &CMainWindow::slotGSMWindow);
-	connect(ui.actionGSBasemap_Window, &QAction::triggered, this, &CMainWindow::slotGSMWindow);
-	connect(ui.actionGSSection_Window, &QAction::triggered, this, &CMainWindow::slotGSMWindow);
-	connect(ui.actionAdd_to_tool_bar, &QAction::triggered, this, &CMainWindow::slotGSM);
-
 	// Help
 	connect(ui.actionHelp, &QAction::triggered, this, &CMainWindow::slotHelp);
 	connect(ui.actionFAQ, &QAction::triggered, this, &CMainWindow::slotFAQ);
@@ -142,13 +130,6 @@ void CMainWindow::_Init()
 	ui.action3DWindow->setData(e3DWindow);
 	ui.actionSection_Window->setData(eSectionWindow);
 	ui.actionBasemap_Window->setData(e3DBaseMap);
-
-	ui.actionPDG_Window->setData(eGSPDGWindow);
-	ui.actionGSBasemap_Window->setData(eGSBaseMap);
-	ui.actionGSSection_Window->setData(eGSSectionWindow);
-
-	//ui.menuView->addAction(ui.dockDataTree->toggleViewAction());
-	//ui.menuView->addAction(ui.dockWindowTree->toggleViewAction());
 
 	int i;
 	for (i = 0; i < MAX_RECENTPROJECTS; i++)
@@ -450,66 +431,6 @@ void CMainWindow::slotTool()
 		XDlgUpdateSGY *pUS = new XDlgUpdateSGY(this);
 		pUS->show();
 	}
-}
-
-void CMainWindow::slotGSM()
-{
-	if (sender() == ui.actionHorizon_Management)
-	{
-		GSDlgHorizonManagement dlg;
-		dlg.exec();
-	}
-	else if (sender() == ui.actionStress_Calculation)
-	{
-		GSDlgStressCalculation dlg;
-		dlg.exec();
-	}
-	else if (sender() == ui.actionAdd_to_tool_bar)
-	{
-		if (ui.actionAdd_to_tool_bar->isChecked())
-		{
-			ui.mainToolBar->addAction(ui.actionHorizon_Management);
-			ui.mainToolBar->addAction(ui.actionStress_Calculation);
-			ui.mainToolBar->addAction(ui.actionRegional_Stress_Analysis);
-			ui.mainToolBar->addAction(ui.actionGSBasemap_Window);
-			ui.mainToolBar->addAction(ui.actionGSSection_Window);
-			ui.mainToolBar->addAction(ui.actionPDG_Window);
-		}
-		else
-		{
-			ui.mainToolBar->removeAction(ui.actionHorizon_Management);
-			ui.mainToolBar->removeAction(ui.actionStress_Calculation);
-			ui.mainToolBar->removeAction(ui.actionRegional_Stress_Analysis);
-			ui.mainToolBar->removeAction(ui.actionGSBasemap_Window);
-			ui.mainToolBar->removeAction(ui.actionGSSection_Window);
-			ui.mainToolBar->removeAction(ui.actionPDG_Window);
-		}
-	}
-}
-
-void CMainWindow::slotGSMWindow()
-{
-	QAction *pAction = qobject_cast<QAction *>(sender());
-	int iType = qvariant_cast<int>(pAction->data());
-	EXWindowType eWindowType = static_cast<EXWindowType>(iType);
-
-	CXConsole *pConsole = ::GetConsole();
-	CXWindow *pWindow = pConsole->CreateNewWindow(eWindowType);
-
-	if (!pWindow)
-		return;
-
-	QMdiArea *pMDI = dynamic_cast<QMdiArea *>(centralWidget());
-	if (pMDI)
-	{
-		QMdiSubWindow *pSubWindow = pMDI->addSubWindow(pWindow);
-		pSubWindow->show();
-		pMDI->viewport()->update();
-	}
-	else
-		pWindow->show();
-
-	//pWindow->InitOpenGL();	
 }
 
 void CMainWindow::slotHelp()

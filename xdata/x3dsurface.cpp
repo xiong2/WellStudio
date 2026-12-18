@@ -111,9 +111,7 @@ float* CX3DSurface::_GetHistogramData(int& nDataNum, bool& bDeleted)
 
 void CX3DSurface::_SetSelfDimension()
 {
-	if (this->GetObjectType() == EX3DSurface || this->GetObjectType() == EX3DHorizon
-		|| this->GetObjectType() == EXGS3DHorizonTWT || this->GetObjectType() == EXGS3DHorizonDepth
-		|| this->GetObjectType() == EXGS3DHorizonIso || this->GetObjectType() == EXGS3DHorizonAtt)
+	if (this->GetObjectType() == EX3DSurface || this->GetObjectType() == EX3DHorizon)
 	{
 		double dXMin, dXMax, dYMin, dYMax, dZMin, dZMax;
 		m_utm.GetDimensionRange(dXMin, dXMax, dYMin, dYMax);
@@ -126,9 +124,7 @@ void CX3DSurface::_SetSelfDimension()
 
 bool CX3DSurface::GetDimension(double& dXMin, double& dXMax, double& dYMin, double& dYMax, double& dZMin, double& dZMax)
 {
-	if (this->GetObjectType() == EX3DSurface || this->GetObjectType() == EX3DHorizon
-		|| this->GetObjectType() == EXGS3DHorizonTWT || this->GetObjectType() == EXGS3DHorizonDepth 
-		|| this->GetObjectType() == EXGS3DHorizonIso || this->GetObjectType() == EXGS3DHorizonAtt)
+	if (this->GetObjectType() == EX3DSurface || this->GetObjectType() == EX3DHorizon)
 	{
 		return CXObject::GetDimension(dXMin, dXMax, dYMin, dYMax, dZMin, dZMax);
 	}

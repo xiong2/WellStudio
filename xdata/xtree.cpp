@@ -371,30 +371,6 @@ bool CXTree::_IsCheckable(CXTreeWidgetItem *pItem, EXWindowType eWinType)
 			 || eObjType == EXWellCurveAliasFolder)
 			return false;
 	}
-	else if (eWinType == eGSBaseMap)
-	{
-		if (eObjType == EXGS3DHorizonTWT || eObjType == EXGS3DHorizonDepth
-			|| eObjType == EXGS3DHorizonIso || eObjType == EXGS3DHorizonAtt
-			|| eObjType == EXGSStressMap || eObjType == EXGSSection
-			|| eObjType == EXGSPDG || eObjType == EXGSRoseDiagram)
-			return true;
-		else
-			return false;
-	}
-	else if (eWinType == eGSPDGWindow)
-	{
-		if (eObjType == EXGSPDG)
-			return true;
-		else
-			return false;
-	}
-	else if (eWinType == eGSSectionWindow)
-	{
-		if (eObjType == EXGSSection)
-			return true;
-		else
-			return false;
-	}
 
 	return true;
 }

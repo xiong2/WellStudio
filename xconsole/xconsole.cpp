@@ -232,11 +232,7 @@ bool CXConsole::OpenCalculator(QUuid objID)
 
 	if( pObject->GetObjectType() == EXWellCurve || 
 		pObject->GetObjectType() == EX3DSurface ||
-		pObject->GetObjectType() == EX3DHorizon ||
-		pObject->GetObjectType() == EXGS3DHorizonTWT ||
-		pObject->GetObjectType() == EXGS3DHorizonDepth ||
-		pObject->GetObjectType() == EXGS3DHorizonIso ||
-		pObject->GetObjectType() == EXGS3DHorizonAtt)
+		pObject->GetObjectType() == EX3DHorizon)
 	{
 		pObject = pObject->GetParent();
 		objID = pObject->GetObjectID();
@@ -282,9 +278,7 @@ void CXConsole::ExportDialog(CXObject *pObj)
 		dlgExport.exec();
 	}
 	else if (pObj->GetObjectType() == EX3DHorizon || pObj->GetObjectType() == EXHorizonFolder ||
-		pObj->GetObjectType() == EX3DSurface || pObj->GetObjectType() == EXSurfaceFolder ||
-		pObj->GetObjectType() == EXGS3DHorizonTWT || pObj->GetObjectType() == EXGS3DHorizonDepth ||
-		pObj->GetObjectType() == EXGS3DHorizonIso || pObj->GetObjectType() == EXGS3DHorizonAtt)
+		pObj->GetObjectType() == EX3DSurface || pObj->GetObjectType() == EXSurfaceFolder)
 	{
 		CXDlgExportHorizons dlgExport(pObj);
 		dlgExport.exec();

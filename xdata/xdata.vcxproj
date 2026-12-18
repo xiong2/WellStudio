@@ -141,34 +141,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="GeneratedFiles\ui_xdlgattprogressbar.h" />
-    <ClInclude Include="gs3dhorizonfaulttraces.h" />
-    <ClInclude Include="gs3dhorizonviewinfo.h" />
-    <ClInclude Include="gsanticline.h" />
-    <ClInclude Include="gscompressionpulse.h" />
-    <ClInclude Include="gsdef.h" />
-    <ClInclude Include="gsfaultprocess.h" />
-    <ClInclude Include="gsfaulttrace.h" />
-    <ClInclude Include="gsfrg.h" />
-    <ClInclude Include="gsgeologicstage.h" />
-    <ClInclude Include="gsgeometry.h" />
-    <ClInclude Include="gsgrid.h" />
-    <ClInclude Include="gshorizongrid.h" />
-    <ClInclude Include="gspdg.h" />
-    <ClInclude Include="gsrosediagram.h" />
-    <ClInclude Include="gsrosediagramviewinfo.h" />
-    <ClInclude Include="gssection.h" />
-    <ClInclude Include="gssectionviewinfo.h" />
-    <ClInclude Include="gsstresscalculatemethods.h" />
-    <ClInclude Include="gsstressmap.h" />
-    <ClInclude Include="gsstressmapviewinfo.h" />
-    <ClInclude Include="gsstressparameters.h" />
-    <ClInclude Include="gsstructure.h" />
-    <ClInclude Include="gsthreadbuildgridcells.h" />
-    <ClInclude Include="gsthreadstresscalculation.h" />
-    <ClInclude Include="gsthreadstressinterpolation.h" />
-    <ClInclude Include="gsthreadsurfacecurvature.h" />
-    <ClInclude Include="gsthreadutminterpolation.h" />
-    <ClInclude Include="gswelltops.h" />
     <ClInclude Include="xcombinedline.h" />
     <ClInclude Include="xviewinfo3dfracturepatches.h" />
     <ClInclude Include="tracesurfaceboundingpolygons.h" />
@@ -442,33 +414,6 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="gs3dhorizonfaulttraces.cpp" />
-    <ClCompile Include="gs3dhorizonviewinfo.cpp" />
-    <ClCompile Include="gsanticline.cpp" />
-    <ClCompile Include="gscompressionpulse.cpp" />
-    <ClCompile Include="gsfaultprocess.cpp" />
-    <ClCompile Include="gsfaulttrace.cpp" />
-    <ClCompile Include="gsfrg.cpp" />
-    <ClCompile Include="gsgeologicstage.cpp" />
-    <ClCompile Include="gsgeometry.cpp" />
-    <ClCompile Include="gsgrid.cpp" />
-    <ClCompile Include="gshorizongrid.cpp" />
-    <ClCompile Include="gspdg.cpp" />
-    <ClCompile Include="gsrosediagram.cpp" />
-    <ClCompile Include="gsrosediagramviewinfo.cpp" />
-    <ClCompile Include="gssection.cpp" />
-    <ClCompile Include="gssectionviewinfo.cpp" />
-    <ClCompile Include="gsstresscalculatemethods.cpp" />
-    <ClCompile Include="gsstressmap.cpp" />
-    <ClCompile Include="gsstressmapviewinfo.cpp" />
-    <ClCompile Include="gsstressparameters.cpp" />
-    <ClCompile Include="gsstructure.cpp" />
-    <ClCompile Include="gsthreadbuildgridcells.cpp" />
-    <ClCompile Include="gsthreadstresscalculation.cpp" />
-    <ClCompile Include="gsthreadstressinterpolation.cpp" />
-    <ClCompile Include="gsthreadsurfacecurvature.cpp" />
-    <ClCompile Include="gsthreadutminterpolation.cpp" />
-    <ClCompile Include="gswelltops.cpp" />
     <ClCompile Include="tracesurfaceboundingpolygons.cpp" />
     <ClCompile Include="x2dpolygon.cpp" />
     <ClCompile Include="x2dseismicline.cpp" />

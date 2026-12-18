@@ -4,25 +4,19 @@
 #include "xobjectfactory.h"
 #include "xutility.h"
 #include "xfunctiontemplate.h"
-#include "gscompressionpulse.h"
-#include "gsthreadutminterpolation.h"
 #include "xdlgcalculatingprogress.h"
 
 BEGIN_REGISTER_OBJECT_TO_FACTORY(CX3DHorizon)
 EX3DHorizon,
-EX3DHorizonAtt,
-EXGS3DHorizonTWT,
-EXGS3DHorizonDepth,
-EXGS3DHorizonIso,
-EXGS3DHorizonAtt
+EX3DHorizonAtt
 END_REGISTER_OBJECT_TO_FACTORY(CX3DHorizon)
 
-CX3DHorizon::CX3DHorizon(): m_grid(*this)
+CX3DHorizon::CX3DHorizon()
 {
 }
 
 CX3DHorizon::CX3DHorizon(const QUuid& uuidSurvey, const CXSeismicUTMTool& utm, const QString& strName)
-	:m_uuidSurvey(uuidSurvey), CX3DSurface(utm, strName), m_grid(*this)
+	:m_uuidSurvey(uuidSurvey), CX3DSurface(utm, strName)
 {
 	m_utm.Copy(const_cast<CXSeismicUTMTool*>(&utm));
 	SetIconName("Horizon.png");
@@ -30,7 +24,7 @@ CX3DHorizon::CX3DHorizon(const QUuid& uuidSurvey, const CXSeismicUTMTool& utm, c
 }
 
 CX3DHorizon::CX3DHorizon(const CX3DHorizon& other)
-	:CX3DSurface(other), m_grid(*this)
+	:CX3DSurface(other)
 {
 	m_utm = other.m_utm;
 	m_uuidSurvey = other.m_uuidSurvey;
@@ -107,26 +101,6 @@ void CX3DHorizon::SetObjectType(EXObjectType eObjType)
 	{
 		SetIconName("Horizon.png");
 	}
-	else if (eObjType == EXGS3DHorizonTWT)
-	{
-		SetDeletableFlag(false);
-		SetIconName("Horizon2.png");
-	}
-	else if (eObjType == EXGS3DHorizonDepth)
-	{
-		SetDeletableFlag(false);
-		SetIconName("Horizon3.png");
-	}
-	else if (eObjType == EXGS3DHorizonIso)
-	{
-		SetDeletableFlag(false);
-		SetIconName("Horizon4.png");
-	}
-	else if (eObjType == EXGS3DHorizonAtt)
-	{
-		SetDeletableFlag(true);
-		SetIconName("Horizon4.png");
-	}
 }
 
 QString CX3DHorizon::GetTypeString()
@@ -140,14 +114,6 @@ QString CX3DHorizon::GetTypeString()
 		return "3-D Horizon";
 	else if(eObjType == EX3DHorizonAtt)
 		return "3-D Horizon Attribute";
-	else if (eObjType == EXGS3DHorizonTWT)
-		return "3-D Horizon TWT";
-	else if (eObjType == EXGS3DHorizonDepth)
-		return "3-D Horizon Depth";
-	else if (eObjType == EXGS3DHorizonIso)
-		return "Isopach Map";
-	else if (eObjType == EXGS3DHorizonAtt)
-		return "Attribute Map";
 	else
 		return "error type";
 }
@@ -175,31 +141,6 @@ QStringList CX3DHorizon::GetDescription()
 	QStringList sListType;
 	sListType << "Conformable" << "Unconformable" << "Erosional" << "Basement";
 
-	if (eObjType == EXGS3DHorizonTWT)
-	{
-		strList << "Interval velocity (m/s)" << QString::number(m_fIntervalVelocity);
-		strList << "Compression pulse" << GSCompressionPulse::GetOnePulse(m_iPulse);
-		strList << "Horizon type" << sListType[m_eHType];
-	}
-	else if (eObjType == EXGS3DHorizonDepth)
-	{
-		strList << "Compression pulse" << GSCompressionPulse::GetOnePulse(m_iPulse);
-		strList << "Horizon type" << sListType[m_eHType];
-	}
-	else if (eObjType == EXGS3DHorizonIso)
-	{
-		CXObject *pTObj = GetObjectByID(m_topHID);
-		CXObject *pBObj = GetObjectByID(m_bottomHID);
-
-		if (pTObj && pBObj)
-		{
-			strList << "Top horizon" << pTObj->GetObjectName();
-			strList << "Bottom horizon" << pBObj->GetObjectName();
-		}
-		else
-			strList << "Top or bottom horizons" << "Unknown";
-	}
-
 	return strList;
 }
 
@@ -208,9 +149,7 @@ CX3DHorizon * CX3DHorizon::GetGeometryObject()
 	if (this == nullptr)
 		return nullptr;
 
-	if (this->GetObjectType() == EX3DHorizon
-		|| this->GetObjectType() == EXGS3DHorizonTWT || this->GetObjectType() == EXGS3DHorizonDepth
-		|| this->GetObjectType() == EXGS3DHorizonIso || this->GetObjectType() == EXGS3DHorizonAtt)
+	if (this->GetObjectType() == EX3DHorizon)
 		return this;
 	else if (this->GetObjectType() == EX3DHorizonAtt)
 	{
@@ -366,63 +305,4 @@ void CX3DHorizon::GetFractureInfo(const QUuid & uuidDensity, const QUuid & uuidA
 			vecDensity[i] = fHalfLength / (fmaxValue - fminValue)*(vecDensity[i] - fminValue);
 		}
 	}
-}
-
-
-//	Resample to the new UTM and interpolate the data.
-void CX3DHorizon::Resample(CXSeismicUTMTool* pUTM)
-{
-	if (!m_pDataInMem)
-		LoadData();
-
-	auto pThread = std::make_unique<GSThreadUTMInterpolation>(*pUTM, m_pDataInMem, m_utm);
-	pThread->LockRead(this);
-	pThread->SetObjectName(GetObjectName());
-
-	auto pProgress = new CXDlgCalculatingProgress(pThread.get());
-	pProgress->show();
-	pThread->start();
-
-	if (pProgress->exec() == QDialog::Accepted)
-	{
-		const std::vector<float>& vecData = pThread->GetResult();
-		m_utm = *pUTM;
-		CX3DSurface::m_utm.Copy(pUTM);
-		delete m_pDataInMem;
-		m_pDataInMem = new float[m_utm.GetNI() * m_utm.GetNJ()];
-		memcpy(m_pDataInMem, &vecData[0], vecData.size() * sizeof(float));
-		SetModifiedFlag();
-	}
-
-	pThread->UnlockRead(this);
-}
-
-//	Resample to the new UTM and interpolate the data.
-void CX3DHorizon::Resample(float fBinSize)
-{
-	if (!m_pDataInMem)
-		LoadData();
-
-	CXSeismicUTMTool utm = CXSeismicUTMTool(m_utm);
-	utm.ChangeCellSize(fBinSize);
-
-	auto pThread = std::make_unique<GSThreadUTMInterpolation>(utm, m_pDataInMem, m_utm, 1);
-	pThread->LockRead(this);
-	pThread->SetObjectName(GetObjectName());
-
-	auto pProgress = new CXDlgCalculatingProgress(pThread.get());
-	pProgress->show();
-	pThread->start();
-
-	if (pProgress->exec() == QDialog::Accepted)
-	{
-		const std::vector<float>& vecData = pThread->GetResult();
-		m_utm = utm;
-		delete m_pDataInMem;
-		m_pDataInMem = new float[m_utm.GetNI() * m_utm.GetNJ()];
-		memcpy(m_pDataInMem, &vecData[0], vecData.size() * sizeof(float));
-		SetModifiedFlag();
-	}
-
-	pThread->UnlockRead(this);
 }

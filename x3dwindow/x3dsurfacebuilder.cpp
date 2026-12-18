@@ -36,15 +36,7 @@ BEGIN_REGISTER_BUILDER_TO_FACTORY(CX3DSurfaceBuilder)
 {EX3DSurface,e3DWindow},
 {EX3DSurface,e3DBaseMap},
 { EX3DHorizon,e3DWindow },
-{ EX3DHorizon,e3DBaseMap },
-{ EXGS3DHorizonTWT,e3DWindow },
-{ EXGS3DHorizonTWT,e3DBaseMap },
-{ EXGS3DHorizonDepth,e3DWindow },
-{ EXGS3DHorizonDepth,e3DBaseMap },
-{ EXGS3DHorizonIso,e3DWindow },
-{ EXGS3DHorizonIso,e3DBaseMap },
-{ EXGS3DHorizonAtt,e3DWindow },
-{ EXGS3DHorizonAtt,e3DBaseMap }
+{ EX3DHorizon,e3DBaseMap }
 END_REGISTER_BUILDER_TO_FACTORY(CX3DSurfaceBuilder)
 
 CX3DSurfaceBuilder::CX3DSurfaceBuilder()
